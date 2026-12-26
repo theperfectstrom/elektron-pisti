@@ -95,6 +95,12 @@ class StatsTest {
     }
 
     @Test
+    fun speedSettingKeepsSlowAndVeryFast() {
+        assertEquals(BotSpeed.SLOW, parseSettings(null, "SLOW", null, null, null).speed)
+        assertEquals(BotSpeed.VERY_FAST, parseSettings(null, "VERY_FAST", null, null, null).speed)
+    }
+
+    @Test
     fun statsScreenReturnsHome() {
         assertEquals(Screen.HOME, backTarget(Screen.STATS, Screen.HOME))
     }

@@ -11,6 +11,7 @@ enum class BotSpeed(val label: String, val moveDelayMs: Long, val trickPauseMs: 
     SLOW("Yavaş", moveDelayMs = 1700L, trickPauseMs = 2600L),
     NORMAL("Normal", moveDelayMs = 1100L, trickPauseMs = 1800L),
     FAST("Hızlı", moveDelayMs = 500L, trickPauseMs = 900L),
+    VERY_FAST("Çok hızlı", moveDelayMs = 250L, trickPauseMs = 500L),
 }
 
 /** Kaç puana oynanacağı; Pişti'de yaygın olan 101 ve 151'dir. */

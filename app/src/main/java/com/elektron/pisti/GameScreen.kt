@@ -40,6 +40,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -89,6 +90,7 @@ private val TEXT_LARGE = 24.sp
 private val TEXT_NORMAL = 18.sp
 private val TEXT_SMALL = 16.sp
 private val MENU_ICON_SIZE = 56.dp
+private val MENU_BOTTOM_SPACE = 56.dp
 private val MENU_ICON_TEXT = 34.sp
 private val AVATAR_SIZE = 48.dp
 private val BADGE_BORDER = 3.dp
@@ -97,7 +99,8 @@ private const val FELT_LIGHT = 0.12f
 private const val FELT_DARK = 0.25f
 
 // Rakip eli: kart genişliği ekranın bu oranı, kartlar arası kayma kart genişliğinin bu oranı.
-private const val OPPONENT_CARD_RATIO = 0.16f
+// Rakibin kartları masadaki kartların yanında küçük kalıp sırıtmasın.
+private const val OPPONENT_CARD_RATIO = 0.22f
 private const val OPPONENT_STEP_RATIO = 0.55f
 private const val OPPONENT_FAN_DEGREES = 5f
 
@@ -163,7 +166,11 @@ fun GameScreen(state: GameState, settings: GameSettings, actions: GameActions) {
         RoundResultPopup(state, actions)
     }
     if (showMenu) {
-        ModalBottomSheet(onDismissRequest = { showMenu = false }) {
+        // Yarı açık durmasın: yarıdayken son satırlar gezinme çubuğunun altında kalıyordu.
+        ModalBottomSheet(
+            onDismissRequest = { showMenu = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
             GameMenu(
                 state = state,
                 showScore = !settings.showScoreOnTable,
@@ -687,7 +694,14 @@ private fun GameMenu(
         onDismiss()
         then()
     }
-    Column(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
+    // Uzun menü küçük ekranda kaydırılır; son satır gezinme çubuğunun altında kalmaz.
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 16.dp),
+    ) {
         if (showScore) {
             Text(
                 text = "Sen ${state.scores[HUMAN_SEAT]} – ${state.botName} ${state.scores[BOT_SEAT]}  ·  Hedef ${state.target}",
@@ -703,6 +717,8 @@ private fun GameMenu(
         MenuItem("⚙", "Ayarlar", "Zorluk, kartlar, ses", onClick = close(actions.onOpenSettings))
         MenuItem("📖", "Kurallar", "Pişti nasıl oynanır, puanlar", onClick = close(onShowRules))
         MenuItem("⌂", "Ana menü", "Oyun kaldığı yerde bekler", onClick = close(actions.onHome))
+        // Alt sayfada gezinme çubuğu payı sıfır okunuyor (MIUI); son satır düğmelerin altında kalmasın.
+        Spacer(modifier = Modifier.height(MENU_BOTTOM_SPACE))
     }
 }
 

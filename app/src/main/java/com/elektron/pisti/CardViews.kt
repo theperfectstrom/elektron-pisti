@@ -1,7 +1,6 @@
 package com.elektron.pisti
 
 import android.annotation.SuppressLint
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -99,8 +98,14 @@ fun CardFace(
 ) {
     val set = look.face.resourceSet
     val shape = RoundedCornerShape(CARD_CORNER)
-    val border = if (highlight) BorderStroke(HIGHLIGHT_BORDER, Highlight) else BorderStroke(1.dp, Color.DarkGray)
-    Box(modifier = modifier.shadow(CARD_SHADOW, shape).clip(shape).background(if (dimmed) CardDimmed else CardWhite)) {
+    // Sarı çerçeve kartın dışında bir halka: içe çizilince kart resminin kenarını ve köşesini örtüyordu.
+    val frame = if (highlight) {
+        val ringShape = RoundedCornerShape(CARD_CORNER + HIGHLIGHT_BORDER)
+        modifier.shadow(CARD_SHADOW, ringShape).background(Highlight, ringShape).padding(HIGHLIGHT_BORDER)
+    } else {
+        modifier.shadow(CARD_SHADOW, shape)
+    }
+    Box(modifier = frame.clip(shape).background(if (dimmed) CardDimmed else CardWhite)) {
         if (set != null) {
             Image(
                 painter = painterResource(drawableId(cardImageName(card, set))),
@@ -112,7 +117,7 @@ fun CardFace(
         } else {
             BigFace(card, suitColor(card.suit, look.fourColor), textScale)
         }
-        Box(modifier = Modifier.matchParentSize().border(border, shape))
+        Box(modifier = Modifier.matchParentSize().border(1.dp, Color.DarkGray, shape))
     }
 }
 
