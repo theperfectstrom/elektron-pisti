@@ -3,6 +3,7 @@ package com.elektron.pisti
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StatsTest {
@@ -98,6 +99,24 @@ class StatsTest {
     fun speedSettingKeepsSlowAndVeryFast() {
         assertEquals(BotSpeed.SLOW, parseSettings(null, "SLOW", null, null, null).speed)
         assertEquals(BotSpeed.VERY_FAST, parseSettings(null, "VERY_FAST", null, null, null).speed)
+    }
+
+    @Test
+    fun cornerSizeSettingIsStored() {
+        assertEquals(CornerSize.LARGE, parseSettings(null, null, null, null, null).cornerSize)
+        assertEquals(CornerSize.HUGE, parseSettings(null, null, null, null, null, cornerSizeName = "HUGE").cornerSize)
+    }
+
+    @Test
+    fun numberCardsHaveOnePipPerValue() {
+        for (rank in 2..10) {
+            val spots = pipSpots(rank)
+            assertEquals(rank, spots.size)
+            assertEquals(rank, spots.toSet().size)
+            spots.forEach { assertTrue(it.x in 0f..1f && it.y in 0f..1f) }
+        }
+        assertTrue(pipSpots(RANK_ACE).isEmpty())
+        assertTrue(pipSpots(RANK_KING).isEmpty())
     }
 
     @Test

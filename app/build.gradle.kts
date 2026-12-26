@@ -11,8 +11,8 @@ android {
         applicationId = "com.elektron.pisti"
         minSdk = 21
         targetSdk = 37
-        versionCode = 16
-        versionName = "1.3.2"
+        versionCode = 17
+        versionName = "1.3.3"
     }
 
     buildTypes {

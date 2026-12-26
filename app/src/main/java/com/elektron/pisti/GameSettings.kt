@@ -92,6 +92,13 @@ enum class CardFaceStyle(val label: String, val resourceSet: String?) {
     FRENCH("Fransız", "bellot"),
 }
 
+/** Kartın köşesindeki değerin boyu (kart genişliğine oranı). */
+enum class CornerSize(val label: String, val ratio: Float) {
+    NORMAL("Normal", 0.17f),
+    LARGE("Büyük", 0.22f),
+    HUGE("Çok büyük", 0.27f),
+}
+
 /** Masadaki duyuru balonlarının (evlilik, kapatma…) ekranda kalma süresi, saniye. */
 const val MIN_MESSAGE_SECONDS = 1
 const val MAX_MESSAGE_SECONDS = 8
@@ -112,6 +119,8 @@ data class GameSettings(
     val messageSeconds: Int = DEFAULT_MESSAGE_SECONDS,
     /** Kapalıysa skor yalnızca menüde görünür; masada kartlara yer kalır. */
     val showScoreOnTable: Boolean = true,
+    /** Resimli setlerde köşedeki değerin boyu; büyüdükçe ortadaki simgeler küçülür. */
+    val cornerSize: CornerSize = CornerSize.LARGE,
     /** Rakip ilk alımda kapalı kartları alınca onlar da gösterilir. */
     val showOpponentRevealed: Boolean = true,
     /** Sesli tepkiler: pişti yapılınca "Hahay pişti!", oyun sonunda kazananın sesi; kapalıysa zil ve müzik. */
@@ -143,6 +152,7 @@ fun parseSettings(
     animationsOn: Boolean? = null,
     messageSeconds: Int? = null,
     showScoreOnTable: Boolean? = null,
+    cornerSizeName: String? = null,
     showOpponentRevealed: Boolean? = null,
     pistiVoiceOn: Boolean? = null,
 ): GameSettings {
@@ -163,6 +173,7 @@ fun parseSettings(
             ?.takeIf { it in MIN_MESSAGE_SECONDS..MAX_MESSAGE_SECONDS }
             ?: defaults.messageSeconds,
         showScoreOnTable = showScoreOnTable ?: defaults.showScoreOnTable,
+        cornerSize = enumOrDefault(cornerSizeName, defaults.cornerSize),
         showOpponentRevealed = showOpponentRevealed ?: defaults.showOpponentRevealed,
         pistiVoiceOn = pistiVoiceOn ?: defaults.pistiVoiceOn,
         fourColorDeck = fourColorDeck ?: defaults.fourColorDeck,

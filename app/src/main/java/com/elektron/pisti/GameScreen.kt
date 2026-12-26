@@ -141,7 +141,7 @@ data class GameActions(
 fun GameScreen(state: GameState, settings: GameSettings, actions: GameActions) {
     var showMenu by remember { mutableStateOf(false) }
     var showRules by remember { mutableStateOf(false) }
-    val look = CardLook(settings.fourColorDeck, settings.cardFace, settings.cardBack)
+    val look = CardLook(settings.fourColorDeck, settings.cardFace, settings.cardBack, settings.cornerSize)
     val motion = CardMotion(settings.animationsOn, settings.speed.trickPauseMs)
     Box(modifier = Modifier.fillMaxSize().background(feltBrush(Color(settings.tableTheme.argb)))) {
         Column(
@@ -526,7 +526,7 @@ private fun RowHand(
                                 look = look,
                                 textScale = settings.cardTextSize.scale,
                                 highlight = card in capturing,
-                                modifier = Modifier
+                                        modifier = Modifier
                                     .drawnCardMotion(motion)
                                     .size(cardWidth, cardWidth * CARD_ASPECT)
                                     .clickable(enabled = humanTurn) { onPlay(card) },

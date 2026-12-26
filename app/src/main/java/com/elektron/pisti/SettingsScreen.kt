@@ -118,8 +118,13 @@ fun SettingsScreen(
                 label = { it.label },
                 onSelect = { onChange(settings.copy(cardFace = it)) },
             ) { style, modifier ->
-                val look = CardLook(settings.fourColorDeck, style, settings.cardBack)
+                val look = CardLook(settings.fourColorDeck, style, settings.cardBack, settings.cornerSize)
                 CardFace(Card(Suit.HEARTS, RANK_KING), look, modifier)
+            }
+        }
+        Section("Köşedeki rakamlar", hint = "Kartların köşesindeki değer ve simgenin boyu; büyüdükçe ortadaki simgeler küçülür (Klasik, Dört renk, Fransız)") {
+            Choices(CornerSize.entries, settings.cornerSize, { it.label }) {
+                onChange(settings.copy(cornerSize = it))
             }
         }
         Section("Kart arkası", hint = "Rakibin kartlarının ve destenin deseni") {

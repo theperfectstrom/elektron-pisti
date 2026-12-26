@@ -23,6 +23,7 @@ class SettingsStore(context: Context) {
         animationsOn = storedBoolean(KEY_ANIMATIONS),
         messageSeconds = if (prefs.contains(KEY_MESSAGE_SECONDS)) prefs.getInt(KEY_MESSAGE_SECONDS, 0) else null,
         showScoreOnTable = storedBoolean(KEY_SCORE_ON_TABLE),
+        cornerSizeName = prefs.getString(KEY_CORNER_SIZE, null),
         showOpponentRevealed = storedBoolean(KEY_OPPONENT_REVEALED),
         pistiVoiceOn = storedBoolean(KEY_PISTI_VOICE),
     )
@@ -49,6 +50,7 @@ class SettingsStore(context: Context) {
             .putBoolean(KEY_VIBRATION, settings.vibrationOn)
             .putInt(KEY_MESSAGE_SECONDS, settings.messageSeconds)
             .putBoolean(KEY_SCORE_ON_TABLE, settings.showScoreOnTable)
+            .putString(KEY_CORNER_SIZE, settings.cornerSize.name)
             .putBoolean(KEY_OPPONENT_REVEALED, settings.showOpponentRevealed)
             .putBoolean(KEY_PISTI_VOICE, settings.pistiVoiceOn)
             .apply()
@@ -72,6 +74,7 @@ class SettingsStore(context: Context) {
         const val KEY_VIBRATION = "titresim"
         const val KEY_MESSAGE_SECONDS = "mesaj_suresi"
         const val KEY_SCORE_ON_TABLE = "skor_masada"
+        const val KEY_CORNER_SIZE = "kose_boyutu"
         const val KEY_OPPONENT_REVEALED = "rakip_kapali_kartlar"
         const val KEY_PISTI_VOICE = "hahay_pisti_sesi"
     }
