@@ -148,7 +148,7 @@ fun GameScreen(state: GameState, settings: GameSettings, actions: GameActions) {
                 .navigationBarsPadding()
                 .padding(6.dp),
         ) {
-            TopBar(onMenu = { showMenu = true }, onSettings = actions.onOpenSettings)
+            TopBar(onMenu = { showMenu = true })
             OpponentHand(state.hands[BOT_SEAT].size, look.back)
             PlayerBadge(state, BOT_SEAT, settings.showScoreOnTable)
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -182,21 +182,15 @@ fun GameScreen(state: GameState, settings: GameSettings, actions: GameActions) {
 private fun feltBrush(base: Color): Brush =
     Brush.radialGradient(listOf(lerp(base, Color.White, FELT_LIGHT), base, lerp(base, Color.Black, FELT_DARK)))
 
-/** Solda menü, sağda ayarlar: ayarlara oyundan tek dokunuşla gidilsin. */
+/** Solda menü; ayarlar 66'daki gibi menünün içinde. */
 @Composable
-private fun TopBar(onMenu: () -> Unit, onSettings: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+private fun TopBar(onMenu: () -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth()) {
         IconButton(
             onClick = onMenu,
             modifier = Modifier.size(MENU_ICON_SIZE).semantics { contentDescription = "Menü" },
         ) {
             Text("☰", color = Color.White, fontSize = MENU_ICON_TEXT)
-        }
-        IconButton(
-            onClick = onSettings,
-            modifier = Modifier.size(MENU_ICON_SIZE).semantics { contentDescription = "Ayarlar" },
-        ) {
-            Text("⚙", color = Gold, fontSize = MENU_ICON_TEXT)
         }
     }
 }
@@ -706,6 +700,7 @@ private fun GameMenu(
             Text(it, fontSize = TEXT_NORMAL, color = HintColor, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         }
         MenuItem("↻", "Yeni oyun", "Maçı 0 : 0 ile yeniden başlat", onClick = close(actions.onNewGame))
+        MenuItem("⚙", "Ayarlar", "Zorluk, kartlar, ses", onClick = close(actions.onOpenSettings))
         MenuItem("📖", "Kurallar", "Pişti nasıl oynanır, puanlar", onClick = close(onShowRules))
         MenuItem("⌂", "Ana menü", "Oyun kaldığı yerde bekler", onClick = close(actions.onHome))
     }
