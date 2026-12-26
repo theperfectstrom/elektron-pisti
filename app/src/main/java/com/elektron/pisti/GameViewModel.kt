@@ -17,9 +17,11 @@ import kotlinx.coroutines.withContext
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val random = Random.Default
     private val store = SettingsStore(application)
+    private val statsStore = StatsStore(application)
     private val feedback = FeedbackPlayer(application)
     private val _state = MutableStateFlow(Engine.newGame(random, GameSettings().length.target))
     private val _settings = MutableStateFlow(GameSettings())
+    private val _stats = MutableStateFlow(Stats())
     private val _screen = MutableStateFlow(Screen.HOME)
     private val _canContinue = MutableStateFlow(false)
     private var settingsOpenedFrom = Screen.HOME
@@ -27,6 +29,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val state: StateFlow<GameState> = _state.asStateFlow()
     val settings: StateFlow<GameSettings> = _settings.asStateFlow()
+    val stats: StateFlow<Stats> = _stats.asStateFlow()
     val screen: StateFlow<Screen> = _screen.asStateFlow()
     /** Ana menüde "Devam et" yalnız başlatılmış ve bitmemiş bir oyun varken görünür. */
     val canContinue: StateFlow<Boolean> = _canContinue.asStateFlow()
@@ -34,6 +37,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             val saved = withContext(Dispatchers.IO) { store.load() }
+            _stats.value = withContext(Dispatchers.IO) { statsStore.load() }
             _settings.value = saved
             // Ana menüdeyken ses/titreşim çalmasın diye doğrudan atanır; oyun "Yeni oyun" ile başlar.
             _state.value = Engine.newGame(random, saved.length.target)
@@ -55,6 +59,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun newGame() {
+        if (_canContinue.value) saveStats(_stats.value.afterAbandon())
         setState(Engine.newGame(random, _settings.value.length.target))
         _canContinue.value = true
         show(Screen.GAME)
@@ -71,6 +76,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun openAbout() {
         show(Screen.ABOUT)
+    }
+
+    fun openStats() {
+        show(Screen.STATS)
+    }
+
+    fun resetStats() {
+        saveStats(Stats())
+    }
+
+    private fun saveStats(stats: Stats) {
+        _stats.value = stats
+        statsStore.save(stats)
     }
 
     fun openHome() {
@@ -102,6 +120,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val old = _state.value
         _state.value = new
         if (new.phase == Phase.GAME_OVER) _canContinue.value = false
+        val stats = _stats.value.afterTransition(old, new, _settings.value.difficulty)
+        if (stats != _stats.value) saveStats(stats)
         for (event in feedbackEvents(old, new)) {
             playFeedback(event)
         }

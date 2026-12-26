@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 val state by viewModel.state.collectAsState()
                 val settings by viewModel.settings.collectAsState()
+                val stats by viewModel.stats.collectAsState()
                 val screen by viewModel.screen.collectAsState()
                 val canContinue by viewModel.canContinue.collectAsState()
                 val update by updates.ui.collectAsState()
@@ -47,6 +48,7 @@ class MainActivity : ComponentActivity() {
                         onContinue = viewModel::continueGame,
                         onNewGame = viewModel::newGame,
                         onSettings = viewModel::openSettings,
+                        onStats = viewModel::openStats,
                         onAbout = viewModel::openAbout,
                     )
                     Screen.SETTINGS -> SettingsScreen(
@@ -54,6 +56,12 @@ class MainActivity : ComponentActivity() {
                         onChange = viewModel::updateSettings,
                         onNewGame = viewModel::newGame,
                         onClose = viewModel::back,
+                    )
+                    Screen.STATS -> StatsScreen(
+                        stats = stats,
+                        background = background,
+                        onReset = viewModel::resetStats,
+                        onBack = viewModel::back,
                     )
                     Screen.ABOUT -> AboutScreen(
                         versionName = appVersion(),

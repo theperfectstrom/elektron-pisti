@@ -3,6 +3,7 @@ package com.elektron.pisti
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,33 +43,57 @@ fun HomeScreen(
     onContinue: () -> Unit,
     onNewGame: () -> Unit,
     onSettings: () -> Unit,
+    onStats: () -> Unit,
     onAbout: () -> Unit,
 ) {
-    Column(
+    // Sığarsa ortalı durur; küçük ekranda kaydırılır (düğmeler büyük, taşmasın).
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(background)
             .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            .navigationBarsPadding(),
     ) {
-        Text("PİŞTİ", color = MenuYellow, fontSize = 72.sp, fontWeight = FontWeight.Black)
-        Text("Pişti kart oyunu", color = Color.White, fontSize = BODY_TEXT)
-        Spacer(modifier = Modifier.height(16.dp))
-        if (canContinue) {
-            MenuButton("Devam et", primary = true, onClick = onContinue)
-            Text(
-                text = "Süren oyun: Sen ${state.scores[HUMAN_SEAT]} – ${state.botName} ${state.scores[BOT_SEAT]}",
-                color = Color.White,
-                fontSize = BODY_TEXT,
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                // Kaydırmadan sonra: içerik en az ekran boyu olsun ki ortalama çalışsın.
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        ) {
+            HomeContent(state, canContinue, onContinue, onNewGame, onSettings, onStats, onAbout)
         }
-        MenuButton("Yeni oyun", primary = !canContinue, onClick = onNewGame)
-        MenuButton("Ayarlar", primary = false, onClick = onSettings)
-        MenuButton("Hakkında", primary = false, onClick = onAbout)
     }
+}
+
+@Composable
+private fun HomeContent(
+    state: GameState,
+    canContinue: Boolean,
+    onContinue: () -> Unit,
+    onNewGame: () -> Unit,
+    onSettings: () -> Unit,
+    onStats: () -> Unit,
+    onAbout: () -> Unit,
+) {
+    Text("PİŞTİ", color = MenuYellow, fontSize = 72.sp, fontWeight = FontWeight.Black)
+    Text("Pişti kart oyunu", color = Color.White, fontSize = BODY_TEXT)
+    Spacer(modifier = Modifier.height(16.dp))
+    if (canContinue) {
+        MenuButton("Devam et", primary = true, onClick = onContinue)
+        Text(
+            text = "Süren oyun: Sen ${state.scores[HUMAN_SEAT]} – ${state.botName} ${state.scores[BOT_SEAT]}",
+            color = Color.White,
+            fontSize = BODY_TEXT,
+        )
+    }
+    MenuButton("Yeni oyun", primary = !canContinue, onClick = onNewGame)
+    MenuButton("İstatistikler", primary = false, onClick = onStats)
+    MenuButton("Ayarlar", primary = false, onClick = onSettings)
+    MenuButton("Hakkında", primary = false, onClick = onAbout)
 }
 
 @Composable
