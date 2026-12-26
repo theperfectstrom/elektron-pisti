@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Üst üste iki kart (pişti anı): arkadaki sola, öndeki sağa yatık; öndekinde kırmızı kupa. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-12" android:translateX="-6">
+        <path
+            android:fillColor="#E0E0E0"
+            android:strokeColor="#9E9E9E"
+            android:strokeWidth="1.5"
+            android:pathData="M40,30 h24 a4,4 0 0,1 4,4 v40 a4,4 0 0,1 -4,4 h-24 a4,4 0 0,1 -4,-4 v-40 a4,4 0 0,1 4,-4 z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="10" android:translateX="6">
+        <path
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#FFD600"
+            android:strokeWidth="2"
+            android:pathData="M40,30 h24 a4,4 0 0,1 4,4 v40 a4,4 0 0,1 -4,4 h-24 a4,4 0 0,1 -4,-4 v-40 a4,4 0 0,1 4,-4 z" />
+        <path
+            android:fillColor="#D50000"
+            android:pathData="M52,66 C44,60 42,56 42,52 C42,48 45,46 48,46 C50,46 51.5,47.5 52,49 C52.5,47.5 54,46 56,46 C59,46 62,48 62,52 C62,56 60,60 52,66 Z" />
+    </group>
+</vector>

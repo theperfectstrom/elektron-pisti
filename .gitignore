@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+*.jks
+keystore.properties
+
+# Yerel notlar ve üçüncü taraf referans ekranları
+CLAUDE.md
+referans_*/
+*.apk
+.idea/
+.kotlin/
